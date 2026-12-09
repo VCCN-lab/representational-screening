@@ -11,9 +11,9 @@ The approach is in two stages:
 
 Our approach can be applied to any pair of deep vision models. We tested multiple comparisons, and found that the approach reliably yielded interpretable and experiment ready “controversial” images that exposed differences in model representations. 
 
-Collaborators: Leonard van Dyck, Alban Flachot (shared first authorship) and Katharina Dobs.
+Collaborators: Alban Flachot, Leonard van Dyck and Katharina Dobs.
 
-Van Dyck, L., Flachot, A. and Dobs, K. (in preparation) Model-guided stimulus curation for comparing artificial and biological vision.
+Flachot, A., Van Dyck, L.  and Dobs, K. (in preparation) Model-guided stimulus curation for comparing artificial and biological vision.
 
 ## Requirements:
 
