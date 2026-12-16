@@ -1,0 +1,570 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Installation &mdash; repscreen 0.1.dev136+gba5379520 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+      <link rel="stylesheet" type="text/css" href="_static/custom_rtd.css?v=9632edf1" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=d222cbb0"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=7a06b15b"></script>
+      <script src="_static/sg-tags.js?v=d80f6fa4"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Usage Guide" href="usage.html" />
+    <link rel="prev" title="repscreen: model-guided stimulus curation" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            repscreen
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#requirements">Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#from-source">From source</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#optional-extras">Optional extras</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#checking-the-installation">Checking the installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#running-the-tests">Running the tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#building-the-documentation">Building the documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#containers">Containers</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#running-it">Running it</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="usage.html">Usage Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#preparing-the-activations">Preparing the activations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#screening">Screening</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#choosing-a-compactness-measure">Choosing a compactness measure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#inspecting-the-outcome">Inspecting the outcome</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#testing-a-selection-against-chance">Testing a selection against chance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#checking-the-image-statistics">Checking the image statistics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#from-the-command-line">From the command line</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="auto_examples/index.html">Examples Gallery</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="auto_examples/plot_screening_run.html">A full screening run</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/plot_screening_run.html#the-activation-sets">The activation sets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/plot_screening_run.html#compactness">Compactness</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/plot_screening_run.html#screening-the-categories">Screening the categories</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/plot_screening_run.html#where-the-selected-categories-sit">Where the selected categories sit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/plot_screening_run.html#screening-the-exemplars">Screening the exemplars</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/plot_screening_run.html#what-the-curation-achieved">What the curation achieved</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/plot_screening_run.html#the-curated-dissimilarity-matrices">The curated dissimilarity matrices</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="auto_examples/plot_compactness_measures.html">Comparing compactness measures</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/plot_compactness_measures.html#scoring-every-measure">Scoring every measure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/plot_compactness_measures.html#how-much-do-they-agree">How much do they agree?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/plot_compactness_measures.html#one-tie-is-unavoidable">One tie is unavoidable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/plot_compactness_measures.html#do-the-models-agree-with-each-other">Do the models agree with each other?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/plot_compactness_measures.html#does-the-measure-change-the-selection">Does the measure change the selection?</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="auto_examples/plot_curated_stimuli.html">Inspecting a curated set</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/plot_curated_stimuli.html#screening-first">Screening first</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/plot_curated_stimuli.html#labelling-the-curated-stimuli">Labelling the curated stimuli</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/plot_curated_stimuli.html#the-two-geometries">The two geometries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/plot_curated_stimuli.html#the-same-stimuli-in-two-embeddings">The same stimuli in two embeddings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/plot_curated_stimuli.html#scoring-the-separation">Scoring the separation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="auto_examples/plot_null_distribution.html">Testing a selection against chance</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/plot_null_distribution.html#screening-first">Screening first</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/plot_null_distribution.html#random-categories">Random categories</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/plot_null_distribution.html#random-exemplars">Random exemplars</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/plot_null_distribution.html#both-nulls-against-the-curated-set">Both nulls against the curated set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/plot_null_distribution.html#reporting-it">Reporting it</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="auto_examples/plot_category_signatures.html">Category image signatures</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/plot_category_signatures.html#a-small-image-set">A small image set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/plot_category_signatures.html#computing-the-signatures">Computing the signatures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/plot_category_signatures.html#one-category-s-signature">One category’s signature</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/plot_category_signatures.html#comparing-the-categories">Comparing the categories</a></li>
+<li class="toctree-l3"><a class="reference internal" href="auto_examples/plot_category_signatures.html#chromaticity-side-by-side">Chromaticity side by side</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Core Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="modules/config.html">Configuration</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="modules/config.html#resolving-image-paths">Resolving image paths</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="modules/screening.html">The Screening Run</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="modules/screening.html#how-the-run-works">How the run works</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/screening.html#input-layout">Input layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/screening.html#running-it">Running it</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/screening.html#what-comes-back">What comes back</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/screening.html#null-distributions">Null distributions</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="modules/metrics.html">Metrics</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="modules/metrics.html#dissimilarity-matrices">Dissimilarity matrices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/metrics.html#column-correlations">Column correlations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/metrics.html#compactness">Compactness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/metrics.html#contrasting-two-models">Contrasting two models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/metrics.html#centred-kernel-alignment">Centred kernel alignment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/metrics.html#decompositions">Decompositions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/metrics.html#across-model-instances">Across model instances</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="modules/output.html">Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="modules/plotting.html">Plotting</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="modules/plotting.html#the-standard-set">The standard set</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/plotting.html#dissimilarity-matrices">Dissimilarity matrices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/plotting.html#compactness">Compactness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/plotting.html#embeddings">Embeddings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/plotting.html#stimuli">Stimuli</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/plotting.html#signatures">Signatures</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="modules/signatures.html">Category Signatures</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="modules/signatures.html#what-is-measured">What is measured</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/signatures.html#framing">Framing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/signatures.html#running-it">Running it</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="modules/cli.html">Command-line Interface</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">Command-line Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#repscreen-activations">activations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#repscreen-compactness">compactness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#repscreen-selection">selection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#repscreen-output">output</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="api_ref.html">API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api/config.html">Configuration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/config.html#repscreen.config.ActivationConfig"><code class="docutils literal notranslate"><span class="pre">ActivationConfig</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/config.html#repscreen.config.ActivationConfig.activation_dir"><code class="docutils literal notranslate"><span class="pre">ActivationConfig.activation_dir</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/config.html#repscreen.config.ActivationConfig.dataset_path"><code class="docutils literal notranslate"><span class="pre">ActivationConfig.dataset_path</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/config.html#repscreen.config.ActivationConfig.models"><code class="docutils literal notranslate"><span class="pre">ActivationConfig.models</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/config.html#repscreen.config.ActivationConfig.normalize"><code class="docutils literal notranslate"><span class="pre">ActivationConfig.normalize</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/config.html#repscreen.config.ActivationConfig.replace_path_prefix"><code class="docutils literal notranslate"><span class="pre">ActivationConfig.replace_path_prefix</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api/config.html#repscreen.config.CompactnessConfig"><code class="docutils literal notranslate"><span class="pre">CompactnessConfig</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/config.html#repscreen.config.CompactnessConfig.difference_measure"><code class="docutils literal notranslate"><span class="pre">CompactnessConfig.difference_measure</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/config.html#repscreen.config.CompactnessConfig.measure"><code class="docutils literal notranslate"><span class="pre">CompactnessConfig.measure</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api/config.html#repscreen.config.OutputConfig"><code class="docutils literal notranslate"><span class="pre">OutputConfig</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/config.html#repscreen.config.OutputConfig.figure_dir"><code class="docutils literal notranslate"><span class="pre">OutputConfig.figure_dir</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/config.html#repscreen.config.OutputConfig.formats"><code class="docutils literal notranslate"><span class="pre">OutputConfig.formats</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/config.html#repscreen.config.OutputConfig.output_dir"><code class="docutils literal notranslate"><span class="pre">OutputConfig.output_dir</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/config.html#repscreen.config.OutputConfig.save_rdms"><code class="docutils literal notranslate"><span class="pre">OutputConfig.save_rdms</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api/config.html#repscreen.config.ScreeningConfig"><code class="docutils literal notranslate"><span class="pre">ScreeningConfig</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/config.html#repscreen.config.ScreeningConfig.activations"><code class="docutils literal notranslate"><span class="pre">ScreeningConfig.activations</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/config.html#repscreen.config.ScreeningConfig.compactness"><code class="docutils literal notranslate"><span class="pre">ScreeningConfig.compactness</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/config.html#repscreen.config.ScreeningConfig.name"><code class="docutils literal notranslate"><span class="pre">ScreeningConfig.name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/config.html#repscreen.config.ScreeningConfig.output"><code class="docutils literal notranslate"><span class="pre">ScreeningConfig.output</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/config.html#repscreen.config.ScreeningConfig.selection"><code class="docutils literal notranslate"><span class="pre">ScreeningConfig.selection</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api/config.html#repscreen.config.SelectionConfig"><code class="docutils literal notranslate"><span class="pre">SelectionConfig</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/config.html#repscreen.config.SelectionConfig.dissimilarity_metric"><code class="docutils literal notranslate"><span class="pre">SelectionConfig.dissimilarity_metric</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/config.html#repscreen.config.SelectionConfig.n_categories"><code class="docutils literal notranslate"><span class="pre">SelectionConfig.n_categories</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/config.html#repscreen.config.SelectionConfig.n_exemplars"><code class="docutils literal notranslate"><span class="pre">SelectionConfig.n_exemplars</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/config.html#repscreen.config.SelectionConfig.similarity_metric"><code class="docutils literal notranslate"><span class="pre">SelectionConfig.similarity_metric</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api/config.html#repscreen.config.validate_activation_config"><code class="docutils literal notranslate"><span class="pre">validate_activation_config()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/config.html#repscreen.config.validate_compactness_config"><code class="docutils literal notranslate"><span class="pre">validate_compactness_config()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/config.html#repscreen.config.validate_output_config"><code class="docutils literal notranslate"><span class="pre">validate_output_config()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/config.html#repscreen.config.validate_selection_config"><code class="docutils literal notranslate"><span class="pre">validate_selection_config()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api/data.html">Data Loading</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/data.html#module-repscreen.data.loaders">Loaders</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/data.html#repscreen.data.loaders.ActivationSet"><code class="docutils literal notranslate"><span class="pre">ActivationSet</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/data.html#repscreen.data.loaders.derive_categories"><code class="docutils literal notranslate"><span class="pre">derive_categories()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/data.html#repscreen.data.loaders.group_by_category"><code class="docutils literal notranslate"><span class="pre">group_by_category()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/data.html#repscreen.data.loaders.load_activation_pair"><code class="docutils literal notranslate"><span class="pre">load_activation_pair()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/data.html#repscreen.data.loaders.load_activations"><code class="docutils literal notranslate"><span class="pre">load_activations()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/data.html#repscreen.data.loaders.load_image_paths"><code class="docutils literal notranslate"><span class="pre">load_image_paths()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/data.html#repscreen.data.loaders.normalize_activations"><code class="docutils literal notranslate"><span class="pre">normalize_activations()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/data.html#repscreen.data.loaders.resolve_image_paths"><code class="docutils literal notranslate"><span class="pre">resolve_image_paths()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api/metrics.html">Metrics</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/metrics.html#module-repscreen.metrics.distances">Distances</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/metrics.html#repscreen.metrics.distances.cosine_similarity"><code class="docutils literal notranslate"><span class="pre">cosine_similarity()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/metrics.html#repscreen.metrics.distances.dotproduct_dissimilarity"><code class="docutils literal notranslate"><span class="pre">dotproduct_dissimilarity()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/metrics.html#repscreen.metrics.distances.l2_dissimilarity"><code class="docutils literal notranslate"><span class="pre">l2_dissimilarity()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api/metrics.html#module-repscreen.metrics.rdm">Dissimilarity Matrices</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/metrics.html#repscreen.metrics.rdm.column_correlations"><code class="docutils literal notranslate"><span class="pre">column_correlations()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/metrics.html#repscreen.metrics.rdm.compare_rdms"><code class="docutils literal notranslate"><span class="pre">compare_rdms()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/metrics.html#repscreen.metrics.rdm.compare_rdms_global"><code class="docutils literal notranslate"><span class="pre">compare_rdms_global()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/metrics.html#repscreen.metrics.rdm.compute_rdm"><code class="docutils literal notranslate"><span class="pre">compute_rdm()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api/metrics.html#module-repscreen.metrics.compactness">Compactness</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/metrics.html#repscreen.metrics.compactness.CompactnessResult"><code class="docutils literal notranslate"><span class="pre">CompactnessResult</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/metrics.html#repscreen.metrics.compactness.ch_index"><code class="docutils literal notranslate"><span class="pre">ch_index()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/metrics.html#repscreen.metrics.compactness.ch_index_adapted"><code class="docutils literal notranslate"><span class="pre">ch_index_adapted()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/metrics.html#repscreen.metrics.compactness.compute_compactness"><code class="docutils literal notranslate"><span class="pre">compute_compactness()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/metrics.html#repscreen.metrics.compactness.compute_compactness_pair"><code class="docutils literal notranslate"><span class="pre">compute_compactness_pair()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/metrics.html#repscreen.metrics.compactness.davies_bouldin_index"><code class="docutils literal notranslate"><span class="pre">davies_bouldin_index()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/metrics.html#repscreen.metrics.compactness.fisher_discriminant"><code class="docutils literal notranslate"><span class="pre">fisher_discriminant()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/metrics.html#repscreen.metrics.compactness.global_silhouette_score"><code class="docutils literal notranslate"><span class="pre">global_silhouette_score()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/metrics.html#repscreen.metrics.compactness.r_squared"><code class="docutils literal notranslate"><span class="pre">r_squared()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/metrics.html#repscreen.metrics.compactness.r_squared_adjusted"><code class="docutils literal notranslate"><span class="pre">r_squared_adjusted()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/metrics.html#repscreen.metrics.compactness.silhouette_score"><code class="docutils literal notranslate"><span class="pre">silhouette_score()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/metrics.html#repscreen.metrics.compactness.simplified_silhouette_score"><code class="docutils literal notranslate"><span class="pre">simplified_silhouette_score()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api/metrics.html#module-repscreen.metrics.cka">Centred Kernel Alignment</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/metrics.html#repscreen.metrics.cka.center_gram"><code class="docutils literal notranslate"><span class="pre">center_gram()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/metrics.html#repscreen.metrics.cka.center_matrix"><code class="docutils literal notranslate"><span class="pre">center_matrix()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/metrics.html#repscreen.metrics.cka.kernel_cka"><code class="docutils literal notranslate"><span class="pre">kernel_cka()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/metrics.html#repscreen.metrics.cka.kernel_hsic"><code class="docutils literal notranslate"><span class="pre">kernel_hsic()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/metrics.html#repscreen.metrics.cka.linear_cka"><code class="docutils literal notranslate"><span class="pre">linear_cka()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/metrics.html#repscreen.metrics.cka.linear_hsic"><code class="docutils literal notranslate"><span class="pre">linear_hsic()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/metrics.html#repscreen.metrics.cka.rbf_kernel"><code class="docutils literal notranslate"><span class="pre">rbf_kernel()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api/metrics.html#module-repscreen.metrics.layers">Layers</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/metrics.html#repscreen.metrics.layers.compare_rdms_per_layer"><code class="docutils literal notranslate"><span class="pre">compare_rdms_per_layer()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/metrics.html#repscreen.metrics.layers.correlations_per_model"><code class="docutils literal notranslate"><span class="pre">correlations_per_model()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api/metrics.html#module-repscreen.metrics.decomposition">Decomposition</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/metrics.html#repscreen.metrics.decomposition.PrincipalComponents"><code class="docutils literal notranslate"><span class="pre">PrincipalComponents</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/metrics.html#repscreen.metrics.decomposition.classical_mds"><code class="docutils literal notranslate"><span class="pre">classical_mds()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/metrics.html#repscreen.metrics.decomposition.principal_components"><code class="docutils literal notranslate"><span class="pre">principal_components()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/metrics.html#repscreen.metrics.decomposition.procrustes"><code class="docutils literal notranslate"><span class="pre">procrustes()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api/screening.html">Screening</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/screening.html#module-repscreen.screening.pipeline">Pipeline</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/screening.html#repscreen.screening.pipeline.ScreeningResult"><code class="docutils literal notranslate"><span class="pre">ScreeningResult</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/screening.html#repscreen.screening.pipeline.run_screening"><code class="docutils literal notranslate"><span class="pre">run_screening()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api/screening.html#module-repscreen.screening.categories">Categories</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/screening.html#repscreen.screening.categories.CategorySelection"><code class="docutils literal notranslate"><span class="pre">CategorySelection</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/screening.html#repscreen.screening.categories.CompactnessDifference"><code class="docutils literal notranslate"><span class="pre">CompactnessDifference</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/screening.html#repscreen.screening.categories.category_rdm_correlations"><code class="docutils literal notranslate"><span class="pre">category_rdm_correlations()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/screening.html#repscreen.screening.categories.combined_category_score"><code class="docutils literal notranslate"><span class="pre">combined_category_score()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/screening.html#repscreen.screening.categories.compactness_difference"><code class="docutils literal notranslate"><span class="pre">compactness_difference()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/screening.html#repscreen.screening.categories.rank_categories"><code class="docutils literal notranslate"><span class="pre">rank_categories()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/screening.html#repscreen.screening.categories.screen_categories"><code class="docutils literal notranslate"><span class="pre">screen_categories()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api/screening.html#module-repscreen.screening.exemplars">Exemplars</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/screening.html#repscreen.screening.exemplars.ExemplarSelection"><code class="docutils literal notranslate"><span class="pre">ExemplarSelection</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/screening.html#repscreen.screening.exemplars.screen_exemplars"><code class="docutils literal notranslate"><span class="pre">screen_exemplars()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api/screening.html#module-repscreen.screening.null">Null Distributions</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/screening.html#repscreen.screening.null.sample_category_similarity"><code class="docutils literal notranslate"><span class="pre">sample_category_similarity()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/screening.html#repscreen.screening.null.sample_image_similarity"><code class="docutils literal notranslate"><span class="pre">sample_image_similarity()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/screening.html#repscreen.screening.null.sample_rdm_similarity"><code class="docutils literal notranslate"><span class="pre">sample_rdm_similarity()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api/output.html">Output</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/output.html#module-repscreen.output.writers">Writers</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/output.html#repscreen.output.writers.save_results"><code class="docutils literal notranslate"><span class="pre">save_results()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/output.html#repscreen.output.writers.write_csv"><code class="docutils literal notranslate"><span class="pre">write_csv()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/output.html#repscreen.output.writers.write_json"><code class="docutils literal notranslate"><span class="pre">write_json()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/output.html#repscreen.output.writers.write_npy"><code class="docutils literal notranslate"><span class="pre">write_npy()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/output.html#repscreen.output.writers.write_stimulus_paths"><code class="docutils literal notranslate"><span class="pre">write_stimulus_paths()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api/plotting.html">Plotting</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/plotting.html#module-repscreen.plotting.rdm">Dissimilarity Matrices</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/plotting.html#repscreen.plotting.rdm.plot_layer_similarities"><code class="docutils literal notranslate"><span class="pre">plot_layer_similarities()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/plotting.html#repscreen.plotting.rdm.plot_rdm"><code class="docutils literal notranslate"><span class="pre">plot_rdm()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/plotting.html#repscreen.plotting.rdm.plot_rdm_pair"><code class="docutils literal notranslate"><span class="pre">plot_rdm_pair()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api/plotting.html#module-repscreen.plotting.compactness">Compactness</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/plotting.html#repscreen.plotting.compactness.plot_compactness"><code class="docutils literal notranslate"><span class="pre">plot_compactness()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/plotting.html#repscreen.plotting.compactness.plot_compactness_per_model"><code class="docutils literal notranslate"><span class="pre">plot_compactness_per_model()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/plotting.html#repscreen.plotting.compactness.plot_compactness_scatter"><code class="docutils literal notranslate"><span class="pre">plot_compactness_scatter()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api/plotting.html#module-repscreen.plotting.embedding">Embeddings</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/plotting.html#repscreen.plotting.embedding.cluster_quality"><code class="docutils literal notranslate"><span class="pre">cluster_quality()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/plotting.html#repscreen.plotting.embedding.plot_tsne"><code class="docutils literal notranslate"><span class="pre">plot_tsne()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/plotting.html#repscreen.plotting.embedding.plot_tsne_comparison"><code class="docutils literal notranslate"><span class="pre">plot_tsne_comparison()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/plotting.html#repscreen.plotting.embedding.tsne_from_rdm"><code class="docutils literal notranslate"><span class="pre">tsne_from_rdm()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/plotting.html#repscreen.plotting.embedding.tsne_model_comparison"><code class="docutils literal notranslate"><span class="pre">tsne_model_comparison()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api/plotting.html#module-repscreen.plotting.stimuli">Stimuli</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/plotting.html#repscreen.plotting.stimuli.load_rgb_image"><code class="docutils literal notranslate"><span class="pre">load_rgb_image()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/plotting.html#repscreen.plotting.stimuli.load_stimulus_images"><code class="docutils literal notranslate"><span class="pre">load_stimulus_images()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/plotting.html#repscreen.plotting.stimuli.plot_stimulus_grid"><code class="docutils literal notranslate"><span class="pre">plot_stimulus_grid()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api/plotting.html#module-repscreen.plotting.report">Screening Report</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/plotting.html#repscreen.plotting.report.save_screening_figures"><code class="docutils literal notranslate"><span class="pre">save_screening_figures()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api/plotting.html#module-repscreen.plotting.signatures">Signatures</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/plotting.html#repscreen.plotting.signatures.plot_category_signature"><code class="docutils literal notranslate"><span class="pre">plot_category_signature()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api/signatures.html">Category Signatures</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/signatures.html#module-repscreen.signatures.analysis">Analysis</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/signatures.html#repscreen.signatures.analysis.CategorySignature"><code class="docutils literal notranslate"><span class="pre">CategorySignature</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/signatures.html#repscreen.signatures.analysis.category_signature"><code class="docutils literal notranslate"><span class="pre">category_signature()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/signatures.html#repscreen.signatures.analysis.dataset_signatures"><code class="docutils literal notranslate"><span class="pre">dataset_signatures()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/signatures.html#repscreen.signatures.analysis.load_signatures"><code class="docutils literal notranslate"><span class="pre">load_signatures()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/signatures.html#repscreen.signatures.analysis.save_signatures"><code class="docutils literal notranslate"><span class="pre">save_signatures()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api/signatures.html#module-repscreen.signatures.images">Images</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/signatures.html#repscreen.signatures.images.load_category_images"><code class="docutils literal notranslate"><span class="pre">load_category_images()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/signatures.html#repscreen.signatures.images.resize_and_center_crop"><code class="docutils literal notranslate"><span class="pre">resize_and_center_crop()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api/signatures.html#module-repscreen.signatures.spectra">Spectra</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/signatures.html#repscreen.signatures.spectra.downsample"><code class="docutils literal notranslate"><span class="pre">downsample()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/signatures.html#repscreen.signatures.spectra.fourier_spectrum"><code class="docutils literal notranslate"><span class="pre">fourier_spectrum()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/signatures.html#repscreen.signatures.spectra.log_magnitude"><code class="docutils literal notranslate"><span class="pre">log_magnitude()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api/signatures.html#module-repscreen.signatures.chromaticity">Chromaticity</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/signatures.html#repscreen.signatures.chromaticity.lab_samples"><code class="docutils literal notranslate"><span class="pre">lab_samples()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/signatures.html#repscreen.signatures.chromaticity.lab_to_rgb"><code class="docutils literal notranslate"><span class="pre">lab_to_rgb()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api/cli.html">Command-line Interface</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/cli.html#repscreen.cli.main.build_parser"><code class="docutils literal notranslate"><span class="pre">build_parser()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/cli.html#repscreen.cli.main.config_from_args"><code class="docutils literal notranslate"><span class="pre">config_from_args()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/cli.html#repscreen.cli.main.main"><code class="docutils literal notranslate"><span class="pre">main()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="release-history.html">Release History</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="release-history.html#unreleased">Unreleased</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">repscreen</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Installation</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/PeerHerholz/representational-screening/blob/main/docs/source/installation.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
+        <a href="index.html" class="btn btn-neutral float-left" title="repscreen: model-guided stimulus curation" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="usage.html" class="btn btn-neutral float-right" title="Usage Guide" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+  </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="installation">
+<h1>Installation<a class="headerlink" href="#installation" title="Link to this heading"></a></h1>
+<section id="requirements">
+<h2>Requirements<a class="headerlink" href="#requirements" title="Link to this heading"></a></h2>
+<p>repscreen needs Python 3.11 or newer.  Dependencies are declared in
+<code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> and resolved with <a class="reference external" href="https://docs.astral.sh/uv/">uv</a>.</p>
+</section>
+<section id="from-source">
+<h2>From source<a class="headerlink" href="#from-source" title="Link to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/PeerHerholz/representational-screening.git
+<span class="nb">cd</span><span class="w"> </span>representational-screening
+uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.
+</pre></div>
+</div>
+<p>This installs the core dependencies: <code class="docutils literal notranslate"><span class="pre">numpy</span></code>, <code class="docutils literal notranslate"><span class="pre">scikit-learn</span></code>,
+<code class="docutils literal notranslate"><span class="pre">scipy</span></code>, <code class="docutils literal notranslate"><span class="pre">scikit-image</span></code>, <code class="docutils literal notranslate"><span class="pre">opencv-python-headless</span></code>,
+<code class="docutils literal notranslate"><span class="pre">matplotlib</span></code>, <code class="docutils literal notranslate"><span class="pre">seaborn</span></code> and <code class="docutils literal notranslate"><span class="pre">tqdm</span></code>.</p>
+</section>
+<section id="optional-extras">
+<h2>Optional extras<a class="headerlink" href="#optional-extras" title="Link to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[dev]"</span><span class="w">    </span><span class="c1"># pytest, flake8, black, codespell</span>
+uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[docs]"</span><span class="w">   </span><span class="c1"># sphinx and the gallery</span>
+</pre></div>
+</div>
+</section>
+<section id="checking-the-installation">
+<h2>Checking the installation<a class="headerlink" href="#checking-the-installation" title="Link to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>repscreen<span class="w"> </span>--help
+</pre></div>
+</div>
+</section>
+<section id="running-the-tests">
+<h2>Running the tests<a class="headerlink" href="#running-the-tests" title="Link to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>run<span class="w"> </span>pytest
+</pre></div>
+</div>
+<p>Code style is checked with flake8 at a 79-character line length, and
+spelling with codespell:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>run<span class="w"> </span>flake8<span class="w"> </span>repscreen/<span class="w"> </span>tests/<span class="w"> </span>tools/<span class="w"> </span>examples/
+uv<span class="w"> </span>run<span class="w"> </span>codespell
+</pre></div>
+</div>
+</section>
+<section id="building-the-documentation">
+<h2>Building the documentation<a class="headerlink" href="#building-the-documentation" title="Link to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[docs]"</span>
+<span class="nb">cd</span><span class="w"> </span>docs<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>make<span class="w"> </span>clean<span class="w"> </span>html
+</pre></div>
+</div>
+<p>The examples gallery under <code class="docutils literal notranslate"><span class="pre">docs/source/auto_examples</span></code> is committed
+and reused by the build, because the examples read model activations
+that are not distributed with the repository.  To re-run them and
+regenerate that output:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">REPSCREEN_BUILD_GALLERY</span><span class="o">=</span><span class="m">1</span><span class="w"> </span>make<span class="w"> </span>-C<span class="w"> </span>docs<span class="w"> </span>clean<span class="w"> </span>html
+</pre></div>
+</div>
+<p>Commit the regenerated gallery along with the example you changed;
+<code class="docutils literal notranslate"><span class="pre">tools/check_gallery_freshness.py</span></code> compares the committed output
+against the example sources and the documentation workflow fails if
+they have drifted apart.</p>
+</section>
+<section id="containers">
+<h2>Containers<a class="headerlink" href="#containers" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">Dockerfile</span></code> and <code class="docutils literal notranslate"><span class="pre">Singularity.def</span></code> are committed, so an image can
+be built without regenerating them.  <code class="docutils literal notranslate"><span class="pre">generate_images.sh</span></code> rewrites
+them with neurodocker, run through <code class="docutils literal notranslate"><span class="pre">uvx</span></code> at a pinned version:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>bash<span class="w"> </span>generate_images.sh<span class="w"> </span>both
+</pre></div>
+</div>
+<p>Adding <code class="docutils literal notranslate"><span class="pre">local</span></code> also builds the Apptainer image:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>bash<span class="w"> </span>generate_images.sh<span class="w"> </span>both<span class="w"> </span><span class="nb">local</span>
+</pre></div>
+</div>
+<p>which is the same as</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>apptainer<span class="w"> </span>build<span class="w"> </span>--fakeroot<span class="w"> </span>repscreen.sif<span class="w"> </span>Singularity.def
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">--fakeroot</span></code> needs an <code class="docutils literal notranslate"><span class="pre">/etc/subuid</span></code> and <code class="docutils literal notranslate"><span class="pre">/etc/subgid</span></code> entry for
+your user; <code class="docutils literal notranslate"><span class="pre">apptainer</span> <span class="pre">build</span> <span class="pre">--help</span></code> lists the alternatives when
+that entry is absent.</p>
+<p>No image is published, so an image is built from a checkout, which
+pins the version as a side effect.  Generating the definitions and
+building the Apptainer image need no Docker daemon; building the
+Docker image does:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>build<span class="w"> </span>-t<span class="w"> </span>repscreen:local<span class="w"> </span>.
+</pre></div>
+</div>
+<section id="running-it">
+<h3>Running it<a class="headerlink" href="#running-it" title="Link to this heading"></a></h3>
+<p>Both runtimes pass arguments through to the <code class="docutils literal notranslate"><span class="pre">repscreen</span></code> command:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>run<span class="w"> </span>-ti<span class="w"> </span>--rm<span class="w"> </span>repscreen:local<span class="w"> </span>repscreen<span class="w"> </span>--help
+apptainer<span class="w"> </span>run<span class="w"> </span>repscreen.sif<span class="w"> </span>repscreen<span class="w"> </span>--help
+</pre></div>
+</div>
+<p>Mounting a directory lets results outlive the container:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>run<span class="w"> </span>-ti<span class="w"> </span>--rm<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-v<span class="w"> </span><span class="s2">"</span><span class="k">$(</span><span class="nb">pwd</span><span class="k">)</span><span class="s2">"</span>:/workspace<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-w<span class="w"> </span>/workspace<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>repscreen:local<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>repscreen<span class="w"> </span>--help
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="repscreen: model-guided stimulus curation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="usage.html" class="btn btn-neutral float-right" title="Usage Guide" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, the repscreen developers.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

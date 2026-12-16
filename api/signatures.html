@@ -1,0 +1,819 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Category Signatures &mdash; repscreen 0.1.dev136+gba5379520 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom_rtd.css?v=9632edf1" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=d222cbb0"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=7a06b15b"></script>
+      <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Command-line Interface" href="cli.html" />
+    <link rel="prev" title="Plotting" href="plotting.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            repscreen
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#requirements">Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#from-source">From source</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#optional-extras">Optional extras</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#checking-the-installation">Checking the installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#running-the-tests">Running the tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#building-the-documentation">Building the documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#containers">Containers</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../installation.html#running-it">Running it</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../usage.html">Usage Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../usage.html#preparing-the-activations">Preparing the activations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../usage.html#screening">Screening</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../usage.html#choosing-a-compactness-measure">Choosing a compactness measure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../usage.html#inspecting-the-outcome">Inspecting the outcome</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../usage.html#testing-a-selection-against-chance">Testing a selection against chance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../usage.html#checking-the-image-statistics">Checking the image statistics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../usage.html#from-the-command-line">From the command line</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../auto_examples/index.html">Examples Gallery</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../auto_examples/plot_screening_run.html">A full screening run</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../auto_examples/plot_screening_run.html#the-activation-sets">The activation sets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../auto_examples/plot_screening_run.html#compactness">Compactness</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../auto_examples/plot_screening_run.html#screening-the-categories">Screening the categories</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../auto_examples/plot_screening_run.html#where-the-selected-categories-sit">Where the selected categories sit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../auto_examples/plot_screening_run.html#screening-the-exemplars">Screening the exemplars</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../auto_examples/plot_screening_run.html#what-the-curation-achieved">What the curation achieved</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../auto_examples/plot_screening_run.html#the-curated-dissimilarity-matrices">The curated dissimilarity matrices</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../auto_examples/plot_compactness_measures.html">Comparing compactness measures</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../auto_examples/plot_compactness_measures.html#scoring-every-measure">Scoring every measure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../auto_examples/plot_compactness_measures.html#how-much-do-they-agree">How much do they agree?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../auto_examples/plot_compactness_measures.html#one-tie-is-unavoidable">One tie is unavoidable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../auto_examples/plot_compactness_measures.html#do-the-models-agree-with-each-other">Do the models agree with each other?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../auto_examples/plot_compactness_measures.html#does-the-measure-change-the-selection">Does the measure change the selection?</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../auto_examples/plot_curated_stimuli.html">Inspecting a curated set</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../auto_examples/plot_curated_stimuli.html#screening-first">Screening first</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../auto_examples/plot_curated_stimuli.html#labelling-the-curated-stimuli">Labelling the curated stimuli</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../auto_examples/plot_curated_stimuli.html#the-two-geometries">The two geometries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../auto_examples/plot_curated_stimuli.html#the-same-stimuli-in-two-embeddings">The same stimuli in two embeddings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../auto_examples/plot_curated_stimuli.html#scoring-the-separation">Scoring the separation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../auto_examples/plot_null_distribution.html">Testing a selection against chance</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../auto_examples/plot_null_distribution.html#screening-first">Screening first</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../auto_examples/plot_null_distribution.html#random-categories">Random categories</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../auto_examples/plot_null_distribution.html#random-exemplars">Random exemplars</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../auto_examples/plot_null_distribution.html#both-nulls-against-the-curated-set">Both nulls against the curated set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../auto_examples/plot_null_distribution.html#reporting-it">Reporting it</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../auto_examples/plot_category_signatures.html">Category image signatures</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../auto_examples/plot_category_signatures.html#a-small-image-set">A small image set</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../auto_examples/plot_category_signatures.html#computing-the-signatures">Computing the signatures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../auto_examples/plot_category_signatures.html#one-category-s-signature">One category’s signature</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../auto_examples/plot_category_signatures.html#comparing-the-categories">Comparing the categories</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../auto_examples/plot_category_signatures.html#chromaticity-side-by-side">Chromaticity side by side</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Core Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../modules/config.html">Configuration</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../modules/config.html#resolving-image-paths">Resolving image paths</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../modules/screening.html">The Screening Run</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../modules/screening.html#how-the-run-works">How the run works</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/screening.html#input-layout">Input layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/screening.html#running-it">Running it</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/screening.html#what-comes-back">What comes back</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/screening.html#null-distributions">Null distributions</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../modules/metrics.html">Metrics</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../modules/metrics.html#dissimilarity-matrices">Dissimilarity matrices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/metrics.html#column-correlations">Column correlations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/metrics.html#compactness">Compactness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/metrics.html#contrasting-two-models">Contrasting two models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/metrics.html#centred-kernel-alignment">Centred kernel alignment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/metrics.html#decompositions">Decompositions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/metrics.html#across-model-instances">Across model instances</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../modules/output.html">Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../modules/plotting.html">Plotting</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../modules/plotting.html#the-standard-set">The standard set</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/plotting.html#dissimilarity-matrices">Dissimilarity matrices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/plotting.html#compactness">Compactness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/plotting.html#embeddings">Embeddings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/plotting.html#stimuli">Stimuli</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/plotting.html#signatures">Signatures</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../modules/signatures.html">Category Signatures</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../modules/signatures.html#what-is-measured">What is measured</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/signatures.html#framing">Framing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/signatures.html#running-it">Running it</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../modules/cli.html">Command-line Interface</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">Command-line Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../cli.html#repscreen-activations">activations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cli.html#repscreen-compactness">compactness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cli.html#repscreen-selection">selection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cli.html#repscreen-output">output</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="../api_ref.html">API Reference</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="config.html">Configuration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="config.html#repscreen.config.ActivationConfig"><code class="docutils literal notranslate"><span class="pre">ActivationConfig</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="config.html#repscreen.config.ActivationConfig.activation_dir"><code class="docutils literal notranslate"><span class="pre">ActivationConfig.activation_dir</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="config.html#repscreen.config.ActivationConfig.dataset_path"><code class="docutils literal notranslate"><span class="pre">ActivationConfig.dataset_path</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="config.html#repscreen.config.ActivationConfig.models"><code class="docutils literal notranslate"><span class="pre">ActivationConfig.models</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="config.html#repscreen.config.ActivationConfig.normalize"><code class="docutils literal notranslate"><span class="pre">ActivationConfig.normalize</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="config.html#repscreen.config.ActivationConfig.replace_path_prefix"><code class="docutils literal notranslate"><span class="pre">ActivationConfig.replace_path_prefix</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="config.html#repscreen.config.CompactnessConfig"><code class="docutils literal notranslate"><span class="pre">CompactnessConfig</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="config.html#repscreen.config.CompactnessConfig.difference_measure"><code class="docutils literal notranslate"><span class="pre">CompactnessConfig.difference_measure</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="config.html#repscreen.config.CompactnessConfig.measure"><code class="docutils literal notranslate"><span class="pre">CompactnessConfig.measure</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="config.html#repscreen.config.OutputConfig"><code class="docutils literal notranslate"><span class="pre">OutputConfig</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="config.html#repscreen.config.OutputConfig.figure_dir"><code class="docutils literal notranslate"><span class="pre">OutputConfig.figure_dir</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="config.html#repscreen.config.OutputConfig.formats"><code class="docutils literal notranslate"><span class="pre">OutputConfig.formats</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="config.html#repscreen.config.OutputConfig.output_dir"><code class="docutils literal notranslate"><span class="pre">OutputConfig.output_dir</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="config.html#repscreen.config.OutputConfig.save_rdms"><code class="docutils literal notranslate"><span class="pre">OutputConfig.save_rdms</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="config.html#repscreen.config.ScreeningConfig"><code class="docutils literal notranslate"><span class="pre">ScreeningConfig</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="config.html#repscreen.config.ScreeningConfig.activations"><code class="docutils literal notranslate"><span class="pre">ScreeningConfig.activations</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="config.html#repscreen.config.ScreeningConfig.compactness"><code class="docutils literal notranslate"><span class="pre">ScreeningConfig.compactness</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="config.html#repscreen.config.ScreeningConfig.name"><code class="docutils literal notranslate"><span class="pre">ScreeningConfig.name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="config.html#repscreen.config.ScreeningConfig.output"><code class="docutils literal notranslate"><span class="pre">ScreeningConfig.output</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="config.html#repscreen.config.ScreeningConfig.selection"><code class="docutils literal notranslate"><span class="pre">ScreeningConfig.selection</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="config.html#repscreen.config.SelectionConfig"><code class="docutils literal notranslate"><span class="pre">SelectionConfig</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="config.html#repscreen.config.SelectionConfig.dissimilarity_metric"><code class="docutils literal notranslate"><span class="pre">SelectionConfig.dissimilarity_metric</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="config.html#repscreen.config.SelectionConfig.n_categories"><code class="docutils literal notranslate"><span class="pre">SelectionConfig.n_categories</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="config.html#repscreen.config.SelectionConfig.n_exemplars"><code class="docutils literal notranslate"><span class="pre">SelectionConfig.n_exemplars</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="config.html#repscreen.config.SelectionConfig.similarity_metric"><code class="docutils literal notranslate"><span class="pre">SelectionConfig.similarity_metric</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="config.html#repscreen.config.validate_activation_config"><code class="docutils literal notranslate"><span class="pre">validate_activation_config()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="config.html#repscreen.config.validate_compactness_config"><code class="docutils literal notranslate"><span class="pre">validate_compactness_config()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="config.html#repscreen.config.validate_output_config"><code class="docutils literal notranslate"><span class="pre">validate_output_config()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="config.html#repscreen.config.validate_selection_config"><code class="docutils literal notranslate"><span class="pre">validate_selection_config()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="data.html">Data Loading</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="data.html#module-repscreen.data.loaders">Loaders</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="data.html#repscreen.data.loaders.ActivationSet"><code class="docutils literal notranslate"><span class="pre">ActivationSet</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="data.html#repscreen.data.loaders.derive_categories"><code class="docutils literal notranslate"><span class="pre">derive_categories()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="data.html#repscreen.data.loaders.group_by_category"><code class="docutils literal notranslate"><span class="pre">group_by_category()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="data.html#repscreen.data.loaders.load_activation_pair"><code class="docutils literal notranslate"><span class="pre">load_activation_pair()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="data.html#repscreen.data.loaders.load_activations"><code class="docutils literal notranslate"><span class="pre">load_activations()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="data.html#repscreen.data.loaders.load_image_paths"><code class="docutils literal notranslate"><span class="pre">load_image_paths()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="data.html#repscreen.data.loaders.normalize_activations"><code class="docutils literal notranslate"><span class="pre">normalize_activations()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="data.html#repscreen.data.loaders.resolve_image_paths"><code class="docutils literal notranslate"><span class="pre">resolve_image_paths()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="metrics.html">Metrics</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="metrics.html#module-repscreen.metrics.distances">Distances</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="metrics.html#repscreen.metrics.distances.cosine_similarity"><code class="docutils literal notranslate"><span class="pre">cosine_similarity()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="metrics.html#repscreen.metrics.distances.dotproduct_dissimilarity"><code class="docutils literal notranslate"><span class="pre">dotproduct_dissimilarity()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="metrics.html#repscreen.metrics.distances.l2_dissimilarity"><code class="docutils literal notranslate"><span class="pre">l2_dissimilarity()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="metrics.html#module-repscreen.metrics.rdm">Dissimilarity Matrices</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="metrics.html#repscreen.metrics.rdm.column_correlations"><code class="docutils literal notranslate"><span class="pre">column_correlations()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="metrics.html#repscreen.metrics.rdm.compare_rdms"><code class="docutils literal notranslate"><span class="pre">compare_rdms()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="metrics.html#repscreen.metrics.rdm.compare_rdms_global"><code class="docutils literal notranslate"><span class="pre">compare_rdms_global()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="metrics.html#repscreen.metrics.rdm.compute_rdm"><code class="docutils literal notranslate"><span class="pre">compute_rdm()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="metrics.html#module-repscreen.metrics.compactness">Compactness</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="metrics.html#repscreen.metrics.compactness.CompactnessResult"><code class="docutils literal notranslate"><span class="pre">CompactnessResult</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="metrics.html#repscreen.metrics.compactness.ch_index"><code class="docutils literal notranslate"><span class="pre">ch_index()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="metrics.html#repscreen.metrics.compactness.ch_index_adapted"><code class="docutils literal notranslate"><span class="pre">ch_index_adapted()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="metrics.html#repscreen.metrics.compactness.compute_compactness"><code class="docutils literal notranslate"><span class="pre">compute_compactness()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="metrics.html#repscreen.metrics.compactness.compute_compactness_pair"><code class="docutils literal notranslate"><span class="pre">compute_compactness_pair()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="metrics.html#repscreen.metrics.compactness.davies_bouldin_index"><code class="docutils literal notranslate"><span class="pre">davies_bouldin_index()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="metrics.html#repscreen.metrics.compactness.fisher_discriminant"><code class="docutils literal notranslate"><span class="pre">fisher_discriminant()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="metrics.html#repscreen.metrics.compactness.global_silhouette_score"><code class="docutils literal notranslate"><span class="pre">global_silhouette_score()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="metrics.html#repscreen.metrics.compactness.r_squared"><code class="docutils literal notranslate"><span class="pre">r_squared()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="metrics.html#repscreen.metrics.compactness.r_squared_adjusted"><code class="docutils literal notranslate"><span class="pre">r_squared_adjusted()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="metrics.html#repscreen.metrics.compactness.silhouette_score"><code class="docutils literal notranslate"><span class="pre">silhouette_score()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="metrics.html#repscreen.metrics.compactness.simplified_silhouette_score"><code class="docutils literal notranslate"><span class="pre">simplified_silhouette_score()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="metrics.html#module-repscreen.metrics.cka">Centred Kernel Alignment</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="metrics.html#repscreen.metrics.cka.center_gram"><code class="docutils literal notranslate"><span class="pre">center_gram()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="metrics.html#repscreen.metrics.cka.center_matrix"><code class="docutils literal notranslate"><span class="pre">center_matrix()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="metrics.html#repscreen.metrics.cka.kernel_cka"><code class="docutils literal notranslate"><span class="pre">kernel_cka()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="metrics.html#repscreen.metrics.cka.kernel_hsic"><code class="docutils literal notranslate"><span class="pre">kernel_hsic()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="metrics.html#repscreen.metrics.cka.linear_cka"><code class="docutils literal notranslate"><span class="pre">linear_cka()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="metrics.html#repscreen.metrics.cka.linear_hsic"><code class="docutils literal notranslate"><span class="pre">linear_hsic()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="metrics.html#repscreen.metrics.cka.rbf_kernel"><code class="docutils literal notranslate"><span class="pre">rbf_kernel()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="metrics.html#module-repscreen.metrics.layers">Layers</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="metrics.html#repscreen.metrics.layers.compare_rdms_per_layer"><code class="docutils literal notranslate"><span class="pre">compare_rdms_per_layer()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="metrics.html#repscreen.metrics.layers.correlations_per_model"><code class="docutils literal notranslate"><span class="pre">correlations_per_model()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="metrics.html#module-repscreen.metrics.decomposition">Decomposition</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="metrics.html#repscreen.metrics.decomposition.PrincipalComponents"><code class="docutils literal notranslate"><span class="pre">PrincipalComponents</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="metrics.html#repscreen.metrics.decomposition.classical_mds"><code class="docutils literal notranslate"><span class="pre">classical_mds()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="metrics.html#repscreen.metrics.decomposition.principal_components"><code class="docutils literal notranslate"><span class="pre">principal_components()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="metrics.html#repscreen.metrics.decomposition.procrustes"><code class="docutils literal notranslate"><span class="pre">procrustes()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="screening.html">Screening</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="screening.html#module-repscreen.screening.pipeline">Pipeline</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="screening.html#repscreen.screening.pipeline.ScreeningResult"><code class="docutils literal notranslate"><span class="pre">ScreeningResult</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="screening.html#repscreen.screening.pipeline.run_screening"><code class="docutils literal notranslate"><span class="pre">run_screening()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="screening.html#module-repscreen.screening.categories">Categories</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="screening.html#repscreen.screening.categories.CategorySelection"><code class="docutils literal notranslate"><span class="pre">CategorySelection</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="screening.html#repscreen.screening.categories.CompactnessDifference"><code class="docutils literal notranslate"><span class="pre">CompactnessDifference</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="screening.html#repscreen.screening.categories.category_rdm_correlations"><code class="docutils literal notranslate"><span class="pre">category_rdm_correlations()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="screening.html#repscreen.screening.categories.combined_category_score"><code class="docutils literal notranslate"><span class="pre">combined_category_score()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="screening.html#repscreen.screening.categories.compactness_difference"><code class="docutils literal notranslate"><span class="pre">compactness_difference()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="screening.html#repscreen.screening.categories.rank_categories"><code class="docutils literal notranslate"><span class="pre">rank_categories()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="screening.html#repscreen.screening.categories.screen_categories"><code class="docutils literal notranslate"><span class="pre">screen_categories()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="screening.html#module-repscreen.screening.exemplars">Exemplars</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="screening.html#repscreen.screening.exemplars.ExemplarSelection"><code class="docutils literal notranslate"><span class="pre">ExemplarSelection</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="screening.html#repscreen.screening.exemplars.screen_exemplars"><code class="docutils literal notranslate"><span class="pre">screen_exemplars()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="screening.html#module-repscreen.screening.null">Null Distributions</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="screening.html#repscreen.screening.null.sample_category_similarity"><code class="docutils literal notranslate"><span class="pre">sample_category_similarity()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="screening.html#repscreen.screening.null.sample_image_similarity"><code class="docutils literal notranslate"><span class="pre">sample_image_similarity()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="screening.html#repscreen.screening.null.sample_rdm_similarity"><code class="docutils literal notranslate"><span class="pre">sample_rdm_similarity()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="output.html">Output</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="output.html#module-repscreen.output.writers">Writers</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="output.html#repscreen.output.writers.save_results"><code class="docutils literal notranslate"><span class="pre">save_results()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="output.html#repscreen.output.writers.write_csv"><code class="docutils literal notranslate"><span class="pre">write_csv()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="output.html#repscreen.output.writers.write_json"><code class="docutils literal notranslate"><span class="pre">write_json()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="output.html#repscreen.output.writers.write_npy"><code class="docutils literal notranslate"><span class="pre">write_npy()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="output.html#repscreen.output.writers.write_stimulus_paths"><code class="docutils literal notranslate"><span class="pre">write_stimulus_paths()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="plotting.html">Plotting</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="plotting.html#module-repscreen.plotting.rdm">Dissimilarity Matrices</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="plotting.html#repscreen.plotting.rdm.plot_layer_similarities"><code class="docutils literal notranslate"><span class="pre">plot_layer_similarities()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="plotting.html#repscreen.plotting.rdm.plot_rdm"><code class="docutils literal notranslate"><span class="pre">plot_rdm()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="plotting.html#repscreen.plotting.rdm.plot_rdm_pair"><code class="docutils literal notranslate"><span class="pre">plot_rdm_pair()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="plotting.html#module-repscreen.plotting.compactness">Compactness</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="plotting.html#repscreen.plotting.compactness.plot_compactness"><code class="docutils literal notranslate"><span class="pre">plot_compactness()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="plotting.html#repscreen.plotting.compactness.plot_compactness_per_model"><code class="docutils literal notranslate"><span class="pre">plot_compactness_per_model()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="plotting.html#repscreen.plotting.compactness.plot_compactness_scatter"><code class="docutils literal notranslate"><span class="pre">plot_compactness_scatter()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="plotting.html#module-repscreen.plotting.embedding">Embeddings</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="plotting.html#repscreen.plotting.embedding.cluster_quality"><code class="docutils literal notranslate"><span class="pre">cluster_quality()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="plotting.html#repscreen.plotting.embedding.plot_tsne"><code class="docutils literal notranslate"><span class="pre">plot_tsne()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="plotting.html#repscreen.plotting.embedding.plot_tsne_comparison"><code class="docutils literal notranslate"><span class="pre">plot_tsne_comparison()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="plotting.html#repscreen.plotting.embedding.tsne_from_rdm"><code class="docutils literal notranslate"><span class="pre">tsne_from_rdm()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="plotting.html#repscreen.plotting.embedding.tsne_model_comparison"><code class="docutils literal notranslate"><span class="pre">tsne_model_comparison()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="plotting.html#module-repscreen.plotting.stimuli">Stimuli</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="plotting.html#repscreen.plotting.stimuli.load_rgb_image"><code class="docutils literal notranslate"><span class="pre">load_rgb_image()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="plotting.html#repscreen.plotting.stimuli.load_stimulus_images"><code class="docutils literal notranslate"><span class="pre">load_stimulus_images()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="plotting.html#repscreen.plotting.stimuli.plot_stimulus_grid"><code class="docutils literal notranslate"><span class="pre">plot_stimulus_grid()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="plotting.html#module-repscreen.plotting.report">Screening Report</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="plotting.html#repscreen.plotting.report.save_screening_figures"><code class="docutils literal notranslate"><span class="pre">save_screening_figures()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="plotting.html#module-repscreen.plotting.signatures">Signatures</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="plotting.html#repscreen.plotting.signatures.plot_category_signature"><code class="docutils literal notranslate"><span class="pre">plot_category_signature()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Category Signatures</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#module-repscreen.signatures.analysis">Analysis</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#repscreen.signatures.analysis.CategorySignature"><code class="docutils literal notranslate"><span class="pre">CategorySignature</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#repscreen.signatures.analysis.category_signature"><code class="docutils literal notranslate"><span class="pre">category_signature()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#repscreen.signatures.analysis.dataset_signatures"><code class="docutils literal notranslate"><span class="pre">dataset_signatures()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#repscreen.signatures.analysis.load_signatures"><code class="docutils literal notranslate"><span class="pre">load_signatures()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#repscreen.signatures.analysis.save_signatures"><code class="docutils literal notranslate"><span class="pre">save_signatures()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#module-repscreen.signatures.images">Images</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#repscreen.signatures.images.load_category_images"><code class="docutils literal notranslate"><span class="pre">load_category_images()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#repscreen.signatures.images.resize_and_center_crop"><code class="docutils literal notranslate"><span class="pre">resize_and_center_crop()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#module-repscreen.signatures.spectra">Spectra</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#repscreen.signatures.spectra.downsample"><code class="docutils literal notranslate"><span class="pre">downsample()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#repscreen.signatures.spectra.fourier_spectrum"><code class="docutils literal notranslate"><span class="pre">fourier_spectrum()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#repscreen.signatures.spectra.log_magnitude"><code class="docutils literal notranslate"><span class="pre">log_magnitude()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#module-repscreen.signatures.chromaticity">Chromaticity</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#repscreen.signatures.chromaticity.lab_samples"><code class="docutils literal notranslate"><span class="pre">lab_samples()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#repscreen.signatures.chromaticity.lab_to_rgb"><code class="docutils literal notranslate"><span class="pre">lab_to_rgb()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="cli.html">Command-line Interface</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#repscreen.cli.main.build_parser"><code class="docutils literal notranslate"><span class="pre">build_parser()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#repscreen.cli.main.config_from_args"><code class="docutils literal notranslate"><span class="pre">config_from_args()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="cli.html#repscreen.cli.main.main"><code class="docutils literal notranslate"><span class="pre">main()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../release-history.html">Release History</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../release-history.html#unreleased">Unreleased</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">repscreen</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../api_ref.html">API Reference</a></li>
+      <li class="breadcrumb-item active">Category Signatures</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/PeerHerholz/representational-screening/blob/main/docs/source/api/signatures.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
+        <a href="plotting.html" class="btn btn-neutral float-left" title="Plotting" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="cli.html" class="btn btn-neutral float-right" title="Command-line Interface" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+  </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="category-signatures">
+<h1>Category Signatures<a class="headerlink" href="#category-signatures" title="Link to this heading"></a></h1>
+<section id="module-repscreen.signatures.analysis">
+<span id="analysis"></span><h2>Analysis<a class="headerlink" href="#module-repscreen.signatures.analysis" title="Link to this heading"></a></h2>
+<p>Spatial-frequency and chromaticity signatures per category.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="repscreen.signatures.analysis.CategorySignature">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">repscreen.signatures.analysis.</span></span><span class="sig-name descname"><span class="pre">CategorySignature</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">category</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">spectrum</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">lightness</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">chroma_a</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">chroma_b</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_images</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/repscreen/signatures/analysis.html#CategorySignature"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#repscreen.signatures.analysis.CategorySignature" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>Image statistics pooled over the exemplars of one category.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>category</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – Name of the category.</p></li>
+<li><p><strong>spectrum</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a>) – Mean centred Fourier transform over the exemplars.</p></li>
+<li><p><strong>lightness</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a>) – <code class="docutils literal notranslate"><span class="pre">L*</span></code> of the pixels sampled across the exemplars.</p></li>
+<li><p><strong>chroma_a</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a>) – <code class="docutils literal notranslate"><span class="pre">a*</span></code> of those pixels.</p></li>
+<li><p><strong>chroma_b</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a>) – <code class="docutils literal notranslate"><span class="pre">b*</span></code> of those pixels.</p></li>
+<li><p><strong>n_images</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – How many exemplars contributed.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="repscreen.signatures.analysis.CategorySignature.category">
+<span class="sig-name descname"><span class="pre">category</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#repscreen.signatures.analysis.CategorySignature.category" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="repscreen.signatures.analysis.CategorySignature.chroma_a">
+<span class="sig-name descname"><span class="pre">chroma_a</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span><a class="headerlink" href="#repscreen.signatures.analysis.CategorySignature.chroma_a" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="repscreen.signatures.analysis.CategorySignature.chroma_b">
+<span class="sig-name descname"><span class="pre">chroma_b</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span><a class="headerlink" href="#repscreen.signatures.analysis.CategorySignature.chroma_b" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="repscreen.signatures.analysis.CategorySignature.lightness">
+<span class="sig-name descname"><span class="pre">lightness</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span><a class="headerlink" href="#repscreen.signatures.analysis.CategorySignature.lightness" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="repscreen.signatures.analysis.CategorySignature.n_images">
+<span class="sig-name descname"><span class="pre">n_images</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><a class="headerlink" href="#repscreen.signatures.analysis.CategorySignature.n_images" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="repscreen.signatures.analysis.CategorySignature.spectrum">
+<span class="sig-name descname"><span class="pre">spectrum</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span><a class="headerlink" href="#repscreen.signatures.analysis.CategorySignature.spectrum" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="repscreen.signatures.analysis.category_signature">
+<span class="sig-prename descclassname"><span class="pre">repscreen.signatures.analysis.</span></span><span class="sig-name descname"><span class="pre">category_signature</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">category_dir</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_exemplars</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">448</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_samples</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">10000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extensions</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">('*.jpg',</span> <span class="pre">'*.jpeg',</span> <span class="pre">'*.png',</span> <span class="pre">'*.JPEG')</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#repscreen.signatures.analysis.CategorySignature" title="repscreen.signatures.analysis.CategorySignature"><span class="pre">CategorySignature</span></a></span></span><a class="reference internal" href="../_modules/repscreen/signatures/analysis.html#category_signature"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#repscreen.signatures.analysis.category_signature" title="Link to this definition"></a></dt>
+<dd><p>Pool the image statistics of one category.</p>
+<p>Every exemplar is framed to the same square so the spectra share
+a shape and can be averaged, and its pixels are sampled in
+CIELab and pooled across exemplars.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>category_dir</strong> (<em>path-like</em>) – Directory holding the images of one category.</p></li>
+<li><p><strong>n_exemplars</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em> or </em><em>None</em>) – How many exemplars to read.  All of them when None.</p></li>
+<li><p><strong>target_size</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – Side length every exemplar is framed to.</p></li>
+<li><p><strong>n_samples</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – How many pixels to sample per exemplar.</p></li>
+<li><p><strong>seed</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em> or </em><em>None</em>) – Seed for the pixel sampling.</p></li>
+<li><p><strong>extensions</strong> (<em>sequence</em><em> of </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – Glob patterns for the image files to pick up.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The pooled statistics of the category.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#repscreen.signatures.analysis.CategorySignature" title="repscreen.signatures.analysis.CategorySignature">CategorySignature</a></p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If no exemplar of the category could be read.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="repscreen.signatures.analysis.dataset_signatures">
+<span class="sig-prename descclassname"><span class="pre">repscreen.signatures.analysis.</span></span><span class="sig-name descname"><span class="pre">dataset_signatures</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dataset_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_categories</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_exemplars</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">448</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_samples</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">10000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extensions</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">('*.jpg',</span> <span class="pre">'*.jpeg',</span> <span class="pre">'*.png',</span> <span class="pre">'*.JPEG')</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">progress</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Dict" title="(in Python v3.15)"><span class="pre">Dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#repscreen.signatures.analysis.CategorySignature" title="repscreen.signatures.analysis.CategorySignature"><span class="pre">CategorySignature</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/repscreen/signatures/analysis.html#dataset_signatures"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#repscreen.signatures.analysis.dataset_signatures" title="Link to this definition"></a></dt>
+<dd><p>Pool the image statistics of every category of a dataset.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dataset_path</strong> (<em>path-like</em>) – Dataset root holding one subdirectory per category.</p></li>
+<li><p><strong>n_categories</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em> or </em><em>None</em>) – How many categories to cover, in sorted name order.  All of
+them when None.</p></li>
+<li><p><strong>n_exemplars</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em> or </em><em>None</em>) – How many exemplars to read per category.</p></li>
+<li><p><strong>target_size</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – Side length every exemplar is framed to.</p></li>
+<li><p><strong>n_samples</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – How many pixels to sample per exemplar.</p></li>
+<li><p><strong>seed</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em> or </em><em>None</em>) – Seed for the pixel sampling.</p></li>
+<li><p><strong>extensions</strong> (<em>sequence</em><em> of </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – Glob patterns for the image files to pick up.</p></li>
+<li><p><strong>progress</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) – Whether to show a progress bar over the categories.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Mapping from category name to its
+<a class="reference internal" href="#repscreen.signatures.analysis.CategorySignature" title="repscreen.signatures.analysis.CategorySignature"><code class="xref py py-class docutils literal notranslate"><span class="pre">CategorySignature</span></code></a>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)">dict</a></p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#NotADirectoryError" title="(in Python v3.15)"><strong>NotADirectoryError</strong></a> – If <code class="docutils literal notranslate"><span class="pre">dataset_path</span></code> is not a directory.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="repscreen.signatures.analysis.load_signatures">
+<span class="sig-prename descclassname"><span class="pre">repscreen.signatures.analysis.</span></span><span class="sig-name descname"><span class="pre">load_signatures</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_path</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Dict" title="(in Python v3.15)"><span class="pre">Dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#repscreen.signatures.analysis.CategorySignature" title="repscreen.signatures.analysis.CategorySignature"><span class="pre">CategorySignature</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/repscreen/signatures/analysis.html#load_signatures"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#repscreen.signatures.analysis.load_signatures" title="Link to this definition"></a></dt>
+<dd><p>Read signatures written by <a class="reference internal" href="#repscreen.signatures.analysis.save_signatures" title="repscreen.signatures.analysis.save_signatures"><code class="xref py py-func docutils literal notranslate"><span class="pre">save_signatures()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>input_path</strong> (<em>path-like</em>) – File to read.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Mapping from category name to <a class="reference internal" href="#repscreen.signatures.analysis.CategorySignature" title="repscreen.signatures.analysis.CategorySignature"><code class="xref py py-class docutils literal notranslate"><span class="pre">CategorySignature</span></code></a>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)">dict</a></p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#FileNotFoundError" title="(in Python v3.15)"><strong>FileNotFoundError</strong></a> – If <code class="docutils literal notranslate"><span class="pre">input_path</span></code> does not exist.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="repscreen.signatures.analysis.save_signatures">
+<span class="sig-prename descclassname"><span class="pre">repscreen.signatures.analysis.</span></span><span class="sig-name descname"><span class="pre">save_signatures</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signatures</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_path</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><span class="pre">Path</span></a></span></span><a class="reference internal" href="../_modules/repscreen/signatures/analysis.html#save_signatures"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#repscreen.signatures.analysis.save_signatures" title="Link to this definition"></a></dt>
+<dd><p>Write computed signatures to disk.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>signatures</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a>) – Mapping from category name to <a class="reference internal" href="#repscreen.signatures.analysis.CategorySignature" title="repscreen.signatures.analysis.CategorySignature"><code class="xref py py-class docutils literal notranslate"><span class="pre">CategorySignature</span></code></a>.</p></li>
+<li><p><strong>output_path</strong> (<em>path-like</em>) – File the signatures are written to.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Path of the written file.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)">pathlib.Path</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-repscreen.signatures.images">
+<span id="images"></span><h2>Images<a class="headerlink" href="#module-repscreen.signatures.images" title="Link to this heading"></a></h2>
+<p>Reading and framing the images of one category.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="repscreen.signatures.images.load_category_images">
+<span class="sig-prename descclassname"><span class="pre">repscreen.signatures.images.</span></span><span class="sig-name descname"><span class="pre">load_category_images</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">category_dir</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_exemplars</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extensions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Sequence" title="(in Python v3.15)"><span class="pre">Sequence</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">('*.jpg',</span> <span class="pre">'*.jpeg',</span> <span class="pre">'*.png',</span> <span class="pre">'*.JPEG')</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Tuple" title="(in Python v3.15)"><span class="pre">Tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.List" title="(in Python v3.15)"><span class="pre">List</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.List" title="(in Python v3.15)"><span class="pre">List</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/repscreen/signatures/images.html#load_category_images"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#repscreen.signatures.images.load_category_images" title="Link to this definition"></a></dt>
+<dd><p>Read the images of one category as RGB arrays.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>category_dir</strong> (<em>path-like</em>) – Directory holding the images of one category.</p></li>
+<li><p><strong>n_exemplars</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em> or </em><em>None</em>) – How many images to read, in sorted path order.  All of them
+when None.</p></li>
+<li><p><strong>target_size</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em> or </em><em>None</em>) – Side length every image is framed to with
+<a class="reference internal" href="#repscreen.signatures.images.resize_and_center_crop" title="repscreen.signatures.images.resize_and_center_crop"><code class="xref py py-func docutils literal notranslate"><span class="pre">resize_and_center_crop()</span></code></a>.  Images are left at their
+own size when None.</p></li>
+<li><p><strong>extensions</strong> (<em>sequence</em><em> of </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – Glob patterns for the image files to pick up.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p><strong>images</strong> (<em>list of numpy.ndarray</em>) – The images that could be read, in path order.</p></li>
+<li><p><strong>paths</strong> (<em>list of str</em>) – The paths those images came from.</p></li>
+</ul>
+</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#NotADirectoryError" title="(in Python v3.15)"><strong>NotADirectoryError</strong></a> – If <code class="docutils literal notranslate"><span class="pre">category_dir</span></code> is not a directory.</p>
+</dd>
+<dt class="field-even">Warns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>UserWarning</strong> – If the directory holds no images, or an image cannot be
+decoded.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="repscreen.signatures.images.resize_and_center_crop">
+<span class="sig-prename descclassname"><span class="pre">repscreen.signatures.images.</span></span><span class="sig-name descname"><span class="pre">resize_and_center_crop</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">image</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">448</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/repscreen/signatures/images.html#resize_and_center_crop"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#repscreen.signatures.images.resize_and_center_crop" title="Link to this definition"></a></dt>
+<dd><p>Scale an image to a square of <code class="docutils literal notranslate"><span class="pre">target_size</span></code> by centre crop.</p>
+<p>The shorter side is scaled to <code class="docutils literal notranslate"><span class="pre">target_size</span></code> and the longer side
+cropped symmetrically, so the aspect ratio of the retained
+content is preserved.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>image</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a>) – Image of shape <code class="docutils literal notranslate"><span class="pre">(height,</span> <span class="pre">width)</span></code> or
+<code class="docutils literal notranslate"><span class="pre">(height,</span> <span class="pre">width,</span> <span class="pre">channels)</span></code>.</p></li>
+<li><p><strong>target_size</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – Side length of the output square.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Image of shape <code class="docutils literal notranslate"><span class="pre">(target_size,</span> <span class="pre">target_size)</span></code> or
+<code class="docutils literal notranslate"><span class="pre">(target_size,</span> <span class="pre">target_size,</span> <span class="pre">channels)</span></code>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)">numpy.ndarray</a></p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If <code class="docutils literal notranslate"><span class="pre">target_size</span></code> is not strictly positive.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-repscreen.signatures.spectra">
+<span id="spectra"></span><h2>Spectra<a class="headerlink" href="#module-repscreen.signatures.spectra" title="Link to this heading"></a></h2>
+<p>Spatial-frequency content of an image.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="repscreen.signatures.spectra.downsample">
+<span class="sig-prename descclassname"><span class="pre">repscreen.signatures.spectra.</span></span><span class="sig-name descname"><span class="pre">downsample</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">values</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">factor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">2</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></span><a class="reference internal" href="../_modules/repscreen/signatures/spectra.html#downsample"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#repscreen.signatures.spectra.downsample" title="Link to this definition"></a></dt>
+<dd><p>Shrink a two-dimensional array by area averaging.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>values</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a>) – Array of shape <code class="docutils literal notranslate"><span class="pre">(height,</span> <span class="pre">width)</span></code>.</p></li>
+<li><p><strong>factor</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – Factor each side is divided by.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Array of shape
+<code class="docutils literal notranslate"><span class="pre">(height</span> <span class="pre">//</span> <span class="pre">factor,</span> <span class="pre">width</span> <span class="pre">//</span> <span class="pre">factor)</span></code>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)">numpy.ndarray</a></p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If <code class="docutils literal notranslate"><span class="pre">factor</span></code> is smaller than one.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="repscreen.signatures.spectra.fourier_spectrum">
+<span class="sig-prename descclassname"><span class="pre">repscreen.signatures.spectra.</span></span><span class="sig-name descname"><span class="pre">fourier_spectrum</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">image</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></span><a class="reference internal" href="../_modules/repscreen/signatures/spectra.html#fourier_spectrum"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#repscreen.signatures.spectra.fourier_spectrum" title="Link to this definition"></a></dt>
+<dd><p>Compute the centred Fourier transform of an image.</p>
+<p>The image is reduced to luminance and transformed with the
+origin at the centre of the output, so low spatial frequencies
+sit in the middle and high frequencies at the edges.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>image</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a>) – Image of shape <code class="docutils literal notranslate"><span class="pre">(height,</span> <span class="pre">width)</span></code> or
+<code class="docutils literal notranslate"><span class="pre">(height,</span> <span class="pre">width,</span> <span class="pre">3)</span></code>.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Complex spectrum of shape <code class="docutils literal notranslate"><span class="pre">(height,</span> <span class="pre">width)</span></code>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)">numpy.ndarray</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="repscreen.signatures.spectra.log_magnitude">
+<span class="sig-prename descclassname"><span class="pre">repscreen.signatures.spectra.</span></span><span class="sig-name descname"><span class="pre">log_magnitude</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">spectrum</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></span><a class="reference internal" href="../_modules/repscreen/signatures/spectra.html#log_magnitude"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#repscreen.signatures.spectra.log_magnitude" title="Link to this definition"></a></dt>
+<dd><p>Take the logarithm of a spectrum’s magnitude.</p>
+<p>The magnitude spans several orders of magnitude, so the
+logarithm is what makes the structure visible.  Zero entries are
+floored at the smallest positive double rather than mapped to
+negative infinity.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>spectrum</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a>) – Complex or real spectrum.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Log magnitude, of the same shape.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)">numpy.ndarray</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-repscreen.signatures.chromaticity">
+<span id="chromaticity"></span><h2>Chromaticity<a class="headerlink" href="#module-repscreen.signatures.chromaticity" title="Link to this heading"></a></h2>
+<p>Chromaticity content of an image in CIELab.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="repscreen.signatures.chromaticity.lab_samples">
+<span class="sig-prename descclassname"><span class="pre">repscreen.signatures.chromaticity.</span></span><span class="sig-name descname"><span class="pre">lab_samples</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">image</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_samples</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">10000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Tuple" title="(in Python v3.15)"><span class="pre">Tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/repscreen/signatures/chromaticity.html#lab_samples"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#repscreen.signatures.chromaticity.lab_samples" title="Link to this definition"></a></dt>
+<dd><p>Sample an image’s pixels in CIELab coordinates.</p>
+<p>Sampling keeps the size of a category’s pooled distribution
+independent of the images’ resolution.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>image</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a>) – RGB image of shape <code class="docutils literal notranslate"><span class="pre">(height,</span> <span class="pre">width,</span> <span class="pre">3)</span></code>, either <code class="docutils literal notranslate"><span class="pre">uint8</span></code>
+or already scaled to the unit interval.</p></li>
+<li><p><strong>n_samples</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – How many pixels to draw.  Every pixel is returned when the
+image holds fewer.</p></li>
+<li><p><strong>seed</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em> or </em><em>None</em>) – Seed for the random generator.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p><strong>lightness</strong> (<em>numpy.ndarray</em>) – <code class="docutils literal notranslate"><span class="pre">L*</span></code> of the sampled pixels.</p></li>
+<li><p><strong>chroma_a</strong> (<em>numpy.ndarray</em>) – <code class="docutils literal notranslate"><span class="pre">a*</span></code> of the sampled pixels, green to red.</p></li>
+<li><p><strong>chroma_b</strong> (<em>numpy.ndarray</em>) – <code class="docutils literal notranslate"><span class="pre">b*</span></code> of the sampled pixels, blue to yellow.</p></li>
+</ul>
+</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If <code class="docutils literal notranslate"><span class="pre">image</span></code> does not have three colour channels.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="repscreen.signatures.chromaticity.lab_to_rgb">
+<span class="sig-prename descclassname"><span class="pre">repscreen.signatures.chromaticity.</span></span><span class="sig-name descname"><span class="pre">lab_to_rgb</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lightness</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">chroma_a</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">chroma_b</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></span><a class="reference internal" href="../_modules/repscreen/signatures/chromaticity.html#lab_to_rgb"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#repscreen.signatures.chromaticity.lab_to_rgb" title="Link to this definition"></a></dt>
+<dd><p>Convert CIELab coordinates to displayable RGB colours.</p>
+<p>Colours outside the RGB gamut are clipped to its boundary, so
+every input yields a drawable colour.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>lightness</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a>) – One-dimensional arrays of equal length.</p></li>
+<li><p><strong>chroma_a</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a>) – One-dimensional arrays of equal length.</p></li>
+<li><p><strong>chroma_b</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a>) – One-dimensional arrays of equal length.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Array of shape <code class="docutils literal notranslate"><span class="pre">(n_samples,</span> <span class="pre">3)</span></code> with entries in
+<code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">1]</span></code>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)">numpy.ndarray</a></p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If the three arrays do not have the same length.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="plotting.html" class="btn btn-neutral float-left" title="Plotting" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="cli.html" class="btn btn-neutral float-right" title="Command-line Interface" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, the repscreen developers.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
